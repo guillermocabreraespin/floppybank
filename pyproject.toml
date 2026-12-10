@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floppybank"
+version = "0.2.0"
+description = "Ingeniería inversa, gestión y reparación de memorias USB para emuladores de disquete (formato WCH/ipcas)"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = ["jeepney>=0.8"]
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]
+dev = ["pytest>=8", "pytest-qt>=4.4", "mypy>=1.10", "ruff>=0.5"]
+
+[project.scripts]
+floppybank = "floppybank.cli:main"
+
+[project.gui-scripts]
+floppybank-gui = "fbsimple.app:main"
+floppybank-avanzado = "floppybank.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fbsimple = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+qt_api = "pyside6"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/floppybank"]
+exclude = ["src/floppybank/gui/"]
+
+[[tool.mypy.overrides]]
+module = ["jeepney.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+known-first-party = ["floppybank", "conftest"]

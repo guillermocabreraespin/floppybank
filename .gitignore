@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+# Muestras forenses: nunca al repositorio (7,7 GB y datos de maquina).
+samples/
+# Binario propietario de referencia.
+68c812584cf2c.zip
+dist/
+instaladores/
