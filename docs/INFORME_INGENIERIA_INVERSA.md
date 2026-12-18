@@ -49,7 +49,7 @@ Por eso el PC solo ve el primer disquete: el sector 0 del USB es el sector de ar
 
 No se ha ejecutado ningún binario de terceros. El análisis es estático, con Ghidra 12.1.4 en modo headless (`tools/re/DumpDecomp.java`). Las direcciones citadas son las del ejecutable descompilado.
 
-### Herramientas de `/home/workstation/Documentos/ingenieria-inversa`
+### Herramientas de ingeniería inversa utilizadas
 
 | Herramienta | Para qué sirve | Uso en este proyecto |
 |---|---|---|
